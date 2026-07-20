@@ -18,7 +18,8 @@ public class Principal {
         System.out.println("3. Cambiar carrera");
         System.out.println("4. Cambiar correo");
         System.out.println("5. Cambiar direccion");
-        System.out.println("6. Salir");
+        System.out.println("6. Realizar actividad");
+        System.out.println("7. Salir");
     
         System.out.print("Seleccione una opcion: ");
         opcion = teclado.nextInt();
@@ -57,17 +58,53 @@ public class Principal {
                 System.out.print("Universidad: ");
                 String universidad = teclado.nextLine();
 
-                estudiante = new Estudiante(
-                nombre, 
-                edad, 
-                genero, 
-                nacionalidad, 
-                correo, 
-                direccion, 
-                matricula, 
-                carrera, 
-                universidad
-            );
+                System.out.println("\nSeleccione el tipo de estudiante:");
+                System.out.println("1. Licenciatura");
+                System.out.println("2. Posgrado");
+                System.out.print("Opcion: ");
+                int tipo = teclado.nextInt();
+                teclado.nextLine(); // Limpiar el enter
+
+                if (tipo == 1) {
+
+                System.out.print("Semestre: ");
+                int semestre = teclado.nextInt();
+                teclado.nextLine();
+
+                estudiante = new Estudiantelicenciatura(
+                nombre,
+                edad,
+                genero,
+                nacionalidad,
+                correo,
+                direccion,
+                matricula,
+                carrera,
+                universidad,
+                semestre);
+
+            } else if (tipo == 2) {
+
+                System.out.print("Linea de investigacion: ");
+                String linea = teclado.nextLine();
+
+                estudiante = new Estudianteposgrado(
+                nombre,
+                edad,
+                genero,
+                nacionalidad,
+                correo,
+                direccion,
+                matricula,
+                carrera,
+                universidad,
+                linea);
+
+            } else {
+
+                System.out.println("Tipo de estudiante no valido.");
+            }
+
             System.out.println("\nEstudiante registrado exitosamente.");
             break;
             
@@ -122,8 +159,19 @@ public class Principal {
                 System.out.println("\nNo hay estudiante registrado. Por favor, registre un estudiante primero.");
             }
             break;
-            
-            case 6: 
+            case 6:
+                if (estudiante != null) {
+                    if (estudiante instanceof Estudiantelicenciatura) {
+                        ((Estudiantelicenciatura) estudiante).realizarServicioSocial();
+
+                    } else if (estudiante instanceof Estudianteposgrado) {
+                        ((Estudianteposgrado) estudiante).publicarArticulo();
+                    }
+                } else {
+                    System.out.println("\nNo hay estudiante registrado. Por favor, registre un estudiante primero.");
+                }
+                break;
+            case 7: 
                 System.out.println("Gracias por utilizar el sistema...");
                 break;
             default:
@@ -132,7 +180,7 @@ public class Principal {
         }
 
     
-    } while (opcion != 6);
+    } while (opcion != 7);
     
         }
     }

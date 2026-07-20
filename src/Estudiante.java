@@ -69,4 +69,29 @@ public class Estudiante {
     public String getCorreo() {
         return correo;
     }
+//herencia
+//metodo para obtener la edad del estudiante
+    public int getEdad() {
+        return edad;
+    }
+    
+    // metodo para obtener el genero del estudiante
+    public String getGenero() {
+        return genero;
+    }
+    
+    // metodo para obtener la nacionalidad del estudiante
+    public String getNacionalidad() {
+        return nacionalidad;
+    }
+    
+    // metodo para obtener la direccion del estudiante
+    public String getDireccion() {
+        return direccion;
+    }
+    
+    // metodo para obtener la universidad del estudiante
+    public String getUniversidad() {
+        return universidad;
+    }
 }
